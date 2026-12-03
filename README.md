@@ -42,6 +42,13 @@ It prints one line per endpoint with the HTTP status and what that status usuall
 - Codex 0.134.0+ reads profiles from `~/.codex/<name>.config.toml`. Older guides that use `[profiles.<name>]` inside `config.toml` apply to older versions only.
 - `check-gateway.sh` was tested against a local mock server; the templates were not run against a live production gateway.
 
+## Further reading
+
+- [Why your LLM gateway returns 404: the /v1 rule for Claude Code vs OpenAI SDKs](https://dev.to/hzapi/why-your-llm-gateway-returns-404-the-v1-rule-for-claude-code-vs-openai-sdks-4pli) (DEV.to)
+- [OpenAI SDK with a custom base_url: fixing 404 "Invalid URL (POST /chat/completions)", 401 and model_not_found](https://dev.to/hzapi/openai-sdk-with-a-custom-baseurl-fixing-404-invalid-url-post-chatcompletions-401-and-58pk) (DEV.to)
+- Blog: [HZAPI Dev Notes on Hashnode](https://hzapi.hashnode.dev)
+- Medium: [medium.com/@hzapi](https://medium.com/@hzapi)
+
 ## Related
 
 - Worked examples and error guides: [Sakcyb/hzapi-examples](https://github.com/Sakcyb/hzapi-examples)
