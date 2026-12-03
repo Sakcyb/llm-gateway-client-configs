@@ -1,0 +1,11 @@
+# ~/.codex/config.toml  (Windows: %USERPROFILE%\.codex\config.toml)
+# Top-level keys MUST come before the first [table] header.
+model = "your-model-id"          # an ID returned by GET /v1/models
+model_provider = "mygateway"
+
+[model_providers.mygateway]
+name = "My Gateway"
+base_url = "https://gateway.example.com/v1"   # ends at /v1; Codex appends /responses
+env_key = "GATEWAY_API_KEY"                   # export GATEWAY_API_KEY=sk-xxxx
+wire_api = "responses"                        # only supported value; may be omitted
+requires_openai_auth = false                  # true would ignore env_key

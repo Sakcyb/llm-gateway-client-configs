@@ -1,0 +1,4 @@
+# ~/.aider.conf.yml or ./.aider.conf.yml
+openai-api-base: https://gateway.example.com/v1
+openai-api-key: sk-xxxx          # better: export OPENAI_API_KEY instead and delete this line
+model: openai/your-model-id      # the "openai/" prefix tells aider to use the OpenAI-compatible route
