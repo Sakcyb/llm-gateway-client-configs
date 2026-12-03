@@ -1,2 +1,55 @@
 # llm-gateway-client-configs
-Copy-paste config templates for Claude Code, Codex CLI, Continue, Aider, Cline and the OpenAI SDKs against any OpenAI/Anthropic-compatible LLM gateway, plus a protocol probe script.
+
+Copy-paste config templates for pointing coding clients at **any** OpenAI-compatible or Anthropic-compatible LLM gateway (your own LiteLLM/New API/sub2api, or a hosted one), plus a small script that tells you which protocols a gateway actually serves.
+
+Clients covered: **Claude Code, Codex CLI, Continue, Aider, Cline, OpenAI Python/Node SDKs.**
+
+Replace `https://gateway.example.com`, `sk-xxxx` and `your-model-id` with your own values. Nothing here contains a real key.
+
+## The rule behind most "404 on first run" problems
+
+| Client family | Base URL | Why |
+|---|---|---|
+| Anthropic-style: Claude Code, Anthropic SDK, Cline (Anthropic mode), Continue `provider: anthropic` | `https://gateway.example.com` (**no** `/v1`) | The client appends `/v1/messages` |
+| OpenAI-style: OpenAI SDKs, Codex CLI, Aider, Continue `provider: openai`, Cline "OpenAI Compatible" | `https://gateway.example.com/v1` | The client appends `/chat/completions` or `/responses` |
+
+## Files
+
+| Path | For |
+|---|---|
+| [`claude-code/settings.json`](claude-code/settings.json) | `~/.claude/settings.json` `env` block (`ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN`) |
+| [`codex/config.toml`](codex/config.toml), [`codex/mygateway.config.toml`](codex/mygateway.config.toml) | Codex CLI provider block + profile layer (`wire_api = "responses"`) |
+| [`continue/config.yaml`](continue/config.yaml) | Continue, OpenAI-compatible and Anthropic entries |
+| [`aider/.aider.conf.yml`](aider/.aider.conf.yml) | Aider (`openai-api-base`, `openai/` model prefix) |
+| [`cline/README.md`](cline/README.md) | Cline settings walk-through |
+| [`openai-sdk/.env.example`](openai-sdk/.env.example) | `OPENAI_BASE_URL` / `OPENAI_API_KEY` for the official SDKs |
+| [`check-gateway.sh`](check-gateway.sh) | Probe a gateway: models list (free) and optional one-token requests per protocol |
+| [`presets/hzapi.env`](presets/hzapi.env) | Optional preset for [HZAPI (HZ AI)](https://hziai.cc/?utm_source=github&utm_medium=readme&utm_campaign=llm-gateway-client-configs) |
+
+## check-gateway.sh
+
+```bash
+GATEWAY_ROOT=https://gateway.example.com GATEWAY_KEY=sk-xxxx bash check-gateway.sh
+# optional, each sends ONE tiny billed request (max 16 output tokens):
+GATEWAY_ROOT=... GATEWAY_KEY=... bash check-gateway.sh --chat MODEL --responses MODEL --messages MODEL
+```
+
+It prints one line per endpoint with the HTTP status and what that status usually means (`401` = key wrong but URL right, `404` = path or model not found, `000` = network problem). The default run only calls `GET /v1/models`, which doesn't consume tokens. The key comes from the environment and is never printed. Requires `bash` and `curl`; `python3` is used only to pretty-print model IDs.
+
+## Notes on verification
+
+- Field names were checked against each client's public documentation (Claude Code *Connect to an LLM gateway* page, OpenAI Codex *Advanced configuration*, Continue config reference, Aider *OpenAI compatible APIs* and config reference, Cline provider docs).
+- Codex 0.134.0+ reads profiles from `~/.codex/<name>.config.toml`. Older guides that use `[profiles.<name>]` inside `config.toml` apply to older versions only.
+- `check-gateway.sh` was tested against a local mock server; the templates were not run against a live production gateway.
+
+## Related
+
+- Worked examples and error guides: [Sakcyb/hzapi-examples](https://github.com/Sakcyb/hzapi-examples)
+
+## Disclosure
+
+I maintain HZAPI (HZ AI), which is why a preset for it is included. The templates are gateway-neutral and the repo is MIT licensed.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
