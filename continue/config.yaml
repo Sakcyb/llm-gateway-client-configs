@@ -1,0 +1,21 @@
+# ~/.continue/config.yaml
+name: My Gateway
+version: 1.0.0
+schema: v1
+models:
+  # OpenAI-compatible (Chat Completions): base URL ends in /v1
+  - name: Gateway chat
+    provider: openai
+    model: your-model-id
+    apiBase: https://gateway.example.com/v1
+    apiKey: sk-xxxx             # or: ${{ secrets.GATEWAY_API_KEY }}
+    roles: [chat, edit, apply]
+    # useResponsesApi: false    # uncomment if your model/group lacks /v1/responses
+
+  # Anthropic protocol: root address, NO /v1
+  - name: Gateway claude
+    provider: anthropic
+    model: your-claude-model-id
+    apiBase: https://gateway.example.com
+    apiKey: sk-xxxx
+    roles: [chat, edit]

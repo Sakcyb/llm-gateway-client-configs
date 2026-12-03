@@ -1,0 +1,6 @@
+# ~/.codex/mygateway.config.toml
+# Profile layer used by:  codex --profile mygateway
+# (Codex 0.134.0+ loads profiles from <name>.config.toml, not [profiles.<name>] in config.toml.
+#  Check the docs for your version.)
+model = "your-model-id"
+model_provider = "mygateway"
