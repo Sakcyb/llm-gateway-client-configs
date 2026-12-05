@@ -25,6 +25,17 @@ Replace `https://gateway.example.com`, `sk-xxxx` and `your-model-id` with your o
 | [`openai-sdk/.env.example`](openai-sdk/.env.example) | `OPENAI_BASE_URL` / `OPENAI_API_KEY` for the official SDKs |
 | [`check-gateway.sh`](check-gateway.sh) | Probe a gateway: models list (free) and optional one-token requests per protocol |
 | [`presets/hzapi.env`](presets/hzapi.env) | Optional preset for [HZAPI (HZ AI)](https://hziai.cc/?utm_source=github&utm_medium=readme&utm_campaign=llm-gateway-client-configs) |
+| [`failover/litellm/`](failover/litellm/) | LiteLLM Proxy/Router: keep your current provider, fail over to a second OpenAI-compatible gateway |
+| [`failover/n8n/`](failover/n8n/) | n8n: a second OpenAI credential plus an error-branch (n8n has no built-in provider failover) |
+
+## Dual-credential failover
+
+If a primary provider already works, you do not have to replace it. Keep its base URL and key, and add a second credential that is used only after the first call fails (and after LiteLLM's retries, when you use the Proxy/Router).
+
+- LiteLLM supports this as `router_settings.fallbacks`. See [`failover/litellm/`](failover/litellm/).
+- n8n does not; [`failover/n8n/`](failover/n8n/) shows how to point an error output at a second OpenAI node with a backup credential.
+
+Model IDs on the backup may differ from the primary. Check `GET /v1/models` (or the backup's model list) before you copy an ID across. For HZAPI, the OpenAI-compatible base is `https://api.hzapi.vip/v1`; model IDs and live rates are on the [official guide](https://hziai.cc/guide/?utm_source=github&utm_medium=readme&utm_campaign=llm-gateway-client-configs). Do not put real keys in these files.
 
 ## check-gateway.sh
 

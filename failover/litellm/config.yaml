@@ -1,0 +1,35 @@
+# LiteLLM Proxy: keep your existing provider as primary, fail over to a backup.
+#
+# Docs: https://docs.litellm.ai/docs/proxy/reliability
+# Start: litellm --config failover/litellm/config.yaml
+#
+# Clients call the alias `primary-provider`. After num_retries, LiteLLM
+# sends the same request to `backup-provider`. This is failover, not
+# load balancing (the two entries use different model_name values).
+#
+# Replace the primary api_base and both model IDs. The backup api_base
+# below is the HZAPI (HZ AI) OpenAI-compatible endpoint from
+# https://hziai.cc/guide/ (section 02). Anthropic-style clients use
+# https://api.hzapi.vip with no /v1; do not use that form here.
+#
+# Keys are read from the environment. Never commit real keys.
+# Model IDs may differ between providers; confirm each ID with
+# GET /v1/models or the provider's model list.
+
+model_list:
+  - model_name: primary-provider
+    litellm_params:
+      model: openai/your-primary-model-id
+      api_base: https://primary.example.com/v1
+      api_key: os.environ/PRIMARY_API_KEY
+
+  - model_name: backup-provider
+    litellm_params:
+      model: openai/your-backup-model-id
+      api_base: https://api.hzapi.vip/v1
+      api_key: os.environ/BACKUP_API_KEY
+
+router_settings:
+  num_retries: 2
+  fallbacks:
+    - primary-provider: [backup-provider]
